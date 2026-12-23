@@ -1,8 +1,5 @@
-SpeseDoc PWA V0.4 - PROTOTIPO sperimentale
-- Ritaglio adattivo: identifica carta chiara su fondo scuro tramite luminanza; su fondo chiaro stima i margini laterali tramite transizioni. Non usa OpenCV e NON esegue correzione prospettica.
-- Se il ritaglio automatico sbaglia, seleziona Nessun ritaglio oppure Manuale e inserisci percentuali Sinistra/Alto/Destra/Basso (0-100). L'anteprima mostra la regione elaborata.
-- OCR in quattro passaggi: intestazione, corpo, piede e colonna destra importi. La lettura della colonna destra fornisce testo diagnostico aggiuntivo; non deduce automaticamente la corrispondenza tra numeri e righe.
-- Parser importi: preferenza per importo pagato, pagamento elettronico e totale; esclusione IVA. Nessuna correzione automatica del nome esercente.
-- Connessione necessaria per caricare Tesseract.js e modelli OCR. Non testato end-to-end su iPhone.
-- Per pubblicare: sostituire i 6 file del repository GitHub Pages, commit main. Aprire da Safari, controllare V0.4.
-- Non usare documenti sensibili reali: niente salvataggio permanente, Dropbox, XLSX, PDF o sincronizzazione. Registro dimostrativo in RAM e CSV.
+SpeseDoc PWA V0.5 - prototipo locale gratuito
+Novita: inserimento manuale anche senza OCR, archivio IndexedDB con documento originale, elenco, download documento, eliminazione, esportazione CSV del registro e JSON dei soli metadati.
+IMPORTANTE: il browser puo cancellare dati e documenti; la memoria non e un backup affidabile. Il CSV e il JSON NON includono immagini; scarica ogni documento separatamente. Non usare ancora per dati sanitari reali.
+Nessuna sincronizzazione fra iPhone, Dropbox o Excel XLSX. Nessuna promessa di persistenza garantita. OCR Tesseract.js V0.4 ancora sperimentale; PaddleOCR NON integrato.
+Pubblicazione: sostituire nella root GitHub Pages i file index.html, app.js, parser.js, manifest.json, sw.js, README.txt e AGGIUNGERE storage.js. Commit su main. Aprire Safari e verificare V0.5.
