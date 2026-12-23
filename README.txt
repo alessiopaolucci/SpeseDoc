@@ -1,8 +1,7 @@
-SpeseDoc PWA V0.8 - prototipo gratuito
-- Conserva il ritaglio visuale rettangolare V0.7 e l'archivio IndexedDB SpeseDocLocal v1; CF familiari dalla stessa chiave localStorage SpeseDocFamilyV06.
-- Nuovo matcher.js: distanza di Levenshtein pesata per errori OCR comuni e inserzioni/omissioni, confronto con tutti i familiari; proposta se somiglianza >60% e margine >=10 punti rispetto al secondo. 60-90% richiede conferma. >=90% preselezione, da verificare. Percentuali NON sono probabilita.
-- Quando OCR trova nome e cognome registrati, puo proporre l'intestatario senza dichiarare il CF presente.
-- Il motore OCR resta Tesseract.js, non e un riconoscitore affidabile di scrittura a mano. Importi manoscritti e CF manoscritti potrebbero rimanere illeggibili e richiedono conferma manuale.
-- Nessuna modifica al modello dati locale, niente sincronizzazione Dropbox/Excel. Non cancellare i dati di Safari. Il CSV non comprende le immagini. Non usare come archivio definitivo di documenti sanitari.
-- Pubblicazione GitHub Pages: sostituire index.html, app.js, sw.js, manifest.json, README.txt e AGGIUNGERE matcher.js. Gli script vecchi parser.js, family.js e storage.js non vengono piu caricati. Verificare V0.8.
-- Testati sintassi JavaScript e casi campione del confronto CF; non ancora testato OCR end-to-end su iPhone.
+SpeseDoc V0.8.1 - aggiornamento mirato numero documento
+- Aggiunge docnum.js: riconoscimento di numeri documento anche con simboli e caratteri OCR confusi, normalizzazione limitata O/0, I/1, separatori.
+- Esclude SC.N. come candidato principale, confronta letture multiple; se discordanti segnala 'Letture discordanti: verifica'. Non ricostruisce cifre non lette e non garantisce il numero esatto.
+- Ritaglio visuale, matcher CF e archivio locale invariati rispetto a V0.8. Stesse chiavi IndexedDB e localStorage.
+- Ricevute manoscritte NON migliorate: Tesseract.js continua a ignorare spesso numeri e testo a penna. Inserimento e verifica manuale necessari.
+- Pubblicazione: sostituire index.html, app.js, matcher.js, sw.js, manifest.json, README.txt e AGGIUNGERE docnum.js. GitHub Pages commit main. Verificare V0.8.1.
+- Non cancellare dati di Safari; archivio locale non e un backup affidabile. Non usare come conservazione definitiva di documenti medici.
