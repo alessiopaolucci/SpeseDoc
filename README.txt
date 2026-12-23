@@ -1,8 +1,8 @@
-SpeseDoc PWA V0.3 - sperimentale
-Novita: ritaglio automatico approssimativo basato su contrasto, anteprima ritaglio, OCR in 3 sezioni sovrapposte (intestazione, corpo, piede), diagnostica per sezione.
-Il ritaglio NON rileva geometricamente i 4 angoli e NON corregge la prospettiva. Può sbagliare con sfondi scuri, ombre o scontrini molto chiari. Per documenti importanti verificare sempre.
-Pubblicazione: sostituire index.html, app.js, parser.js, manifest.json, sw.js e README.txt nella root del repository GitHub Pages; commit su main. Controllare V0.3. Se cache vecchia, ricaricare da Safari e attendere aggiornamento service worker.
-OCR: richiede connessione per caricare Tesseract.js e i modelli. Se il caricamento fallisce, provare da Safari e verificare rete. OCR per sezioni usa contrasto se modalita Originale + contrasto o Solo contrasto; Solo originale disattiva contrasto. La modalita combinata non esegue piu due letture complete.
-Dati salvati solo nella sessione; CSV dimostrativo. Non usare fatture mediche o dati personali reali; niente Dropbox, Excel XLSX, PDF o sincronizzazione.
-
-Correzione V0.3.1: incluso esplicitamente lo script Tesseract.js v5.1.1 via CDN.
+SpeseDoc PWA V0.4 - PROTOTIPO sperimentale
+- Ritaglio adattivo: identifica carta chiara su fondo scuro tramite luminanza; su fondo chiaro stima i margini laterali tramite transizioni. Non usa OpenCV e NON esegue correzione prospettica.
+- Se il ritaglio automatico sbaglia, seleziona Nessun ritaglio oppure Manuale e inserisci percentuali Sinistra/Alto/Destra/Basso (0-100). L'anteprima mostra la regione elaborata.
+- OCR in quattro passaggi: intestazione, corpo, piede e colonna destra importi. La lettura della colonna destra fornisce testo diagnostico aggiuntivo; non deduce automaticamente la corrispondenza tra numeri e righe.
+- Parser importi: preferenza per importo pagato, pagamento elettronico e totale; esclusione IVA. Nessuna correzione automatica del nome esercente.
+- Connessione necessaria per caricare Tesseract.js e modelli OCR. Non testato end-to-end su iPhone.
+- Per pubblicare: sostituire i 6 file del repository GitHub Pages, commit main. Aprire da Safari, controllare V0.4.
+- Non usare documenti sensibili reali: niente salvataggio permanente, Dropbox, XLSX, PDF o sincronizzazione. Registro dimostrativo in RAM e CSV.
