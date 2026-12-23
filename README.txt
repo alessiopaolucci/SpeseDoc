@@ -1,1 +1,1 @@
-SpeseDoc V0.9 sperimentale. Base V0.8.4 invariata. PaddleOCR.js opzionale via CDN: richiede Internet al primo utilizzo, download modelli, Safari compatibile e memoria sufficiente. Test separato senza modifica automatica ai campi. Non garantito su iPhone. Per test: prima OCR Tesseract, poi Prova PaddleOCR. Non inserire chiavi API. Conservare backup CSV.
+SpeseDoc V0.9.1 sperimentale: PaddleOCR legge direttamente il ritaglio corrente senza eseguire prima Tesseract. Non modifica i campi o l archivio. Richiede rete per libreria e modelli. Test Safari/iPhone da eseguire.

@@ -4,8 +4,9 @@ const status=document.getElementById('paddleStatus');
 const output=document.getElementById('paddleOutput');
 let lastText=''; let engine;
 button.addEventListener('click',async()=>{
- const preview=document.getElementById('crop');
- if(!preview||preview.hidden||!preview.width||!preview.height){status.textContent='Esegui prima OCR Tesseract per preparare il ritaglio.';document.getElementById('paddlePanel').open=true;return}
+ const preview=window.speseDocGetCrop?.();
+ document.getElementById('paddlePanel').open=true;
+ if(!preview||!preview.width||!preview.height){status.textContent='Seleziona prima una foto e imposta il ritaglio.';return}
  button.disabled=true;document.getElementById('paddlePanel').open=true;
  try{
   status.textContent='Caricamento PaddleOCR e modelli: può richiedere tempo e memoria sul telefono.';
