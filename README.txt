@@ -1,11 +1,6 @@
-SpeseDoc V0.2 - OCR sperimentale
-
-PUBBLICAZIONE GITHUB PAGES
-1. Apri il repository alessiopaolucci/SpeseDoc.
-2. Add file > Upload files, carica i 5 file estratti: index.html, app.js, parser.js, manifest.json, sw.js.
-3. Conferma sovrascrittura dei file omonimi tramite commit su main. NON caricare lo ZIP.
-4. Settings > Pages: Deploy from a branch, main, /(root).
-5. Da iPhone apri https://alessiopaolucci.github.io/SpeseDoc/ e aggiorna la pagina; se la vecchia versione resta in cache, chiudi la PWA e riaprila o elimina l'icona e i dati del sito.
-
-NOVITA: doppio OCR originale/contrasto, diagnostica e parser con totale complessivo, importo pagato, data e numero documento. Nessun importo viene inventato.
-LIMITI: nessun ritaglio manuale, prospettiva, PDF, Dropbox, XLSX, validazione completa CF o persistenza dei dati. La versione NON e' pronta per documenti sanitari reali. La libreria Tesseract e i modelli lingua vengono scaricati via Internet.
+SpeseDoc PWA V0.3 - sperimentale
+Novita: ritaglio automatico approssimativo basato su contrasto, anteprima ritaglio, OCR in 3 sezioni sovrapposte (intestazione, corpo, piede), diagnostica per sezione.
+Il ritaglio NON rileva geometricamente i 4 angoli e NON corregge la prospettiva. Può sbagliare con sfondi scuri, ombre o scontrini molto chiari. Per documenti importanti verificare sempre.
+Pubblicazione: sostituire index.html, app.js, parser.js, manifest.json, sw.js e README.txt nella root del repository GitHub Pages; commit su main. Controllare V0.3. Se cache vecchia, ricaricare da Safari e attendere aggiornamento service worker.
+OCR: richiede connessione per caricare Tesseract.js e i modelli. Se il caricamento fallisce, provare da Safari e verificare rete. OCR per sezioni usa contrasto se modalita Originale + contrasto o Solo contrasto; Solo originale disattiva contrasto. La modalita combinata non esegue piu due letture complete.
+Dati salvati solo nella sessione; CSV dimostrativo. Non usare fatture mediche o dati personali reali; niente Dropbox, Excel XLSX, PDF o sincronizzazione.
