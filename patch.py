@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('/mnt/data/v083/app.js');s=p.read_text()
+s=s.replace('function parse(text){','function parse(text,regions){')
+s=s.replace("let n=SpeseDocNum.extract(full);out.number='';out.numberStatus=n.status;out.numberReadings=n.raw.length?n.raw:n.candidates;", "let n=SpeseDocNum.extract(full,regions);out.number=n.value;out.numberStatus=n.status;out.numberReadings=n.readings;")
+s=s.replace('function apply(text){let data=parse(text);','function apply(text,regions){let data=parse(text,regions);')
+s=s.replace("$('numberStatus').textContent='Testo OCR letto: '+((data.numberReadings||[]).join(' | ')||'nessun numero leggibile')+'. Campo lasciato vuoto: trascrivi il numero dalla foto.';", "$('numberStatus').textContent='Letture OCR: '+((data.numberReadings||[]).join(' | ')||'nessuna')+'. '+data.numberStatus+'. '+(data.number?'Numero precompilato, controlla sulla foto.':'Inserisci il numero dalla foto.');")
+s=s.replace("apply($('raw').value);status('OCR completato", "apply($('raw').value,regions.map((r,i)=>({name:r[0],text:results[i]})));status('OCR completato")
+p.write_text(s)
+p=Path('/mnt/data/v083/index.html');s=p.read_text().replace('V0.8.2','V0.8.3').replace('app.js?v=082','app.js?v=083').replace('matcher.js?v=082','matcher.js?v=083').replace('docnum.js?v=082','docnum.js?v=083');p.write_text(s)
+p=Path('/mnt/data/v083/sw.js');p.write_text(p.read_text().replace('spesedoc-v082','spesedoc-v083'))
