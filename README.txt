@@ -1,7 +1,6 @@
-SpeseDoc PWA V0.6.1
-- Intestatario ora menu a tendina: Nessuno o nomi definiti nella sezione familiari. L'elenco si aggiorna dopo aggiunta/rimozione e rimane locale sul dispositivo.
-- Ricerca CF corretta: confronto di sequenze di 16 caratteri su singole righe OCR, gestione limitata di CF spaziati dopo etichette, livelli di corrispondenza. Riduce i falsi positivi dovuti a frammenti casuali ma NON migliora l'OCR stesso.
-- Presente significa corrispondenza forte con CF familiare; Da verificare significa possibile corrispondenza o semplice etichetta; Non rilevato NON equivale ad assente. Correggere manualmente sempre quando necessario.
-- Tesseract.js resta impreciso; documenti manoscritti e importi non sono risolti.
-- Nessuna sincronizzazione; i CF familiari sono memorizzati in localStorage e i documenti in IndexedDB, senza garanzia di backup. Evitare documenti sanitari reali fino a soluzione sicura.
-- Pubblicazione: sostituire gli 8 file nel repository GitHub Pages e commit main. Verificare V0.6.1 su Safari.
+SpeseDoc V0.7 - prototipo PWA gratuito
+NOVITA: scelta esplicita scontrino/ricevuta sanitaria/fattura; lettura OCR di 4 regioni differenti per tipologia; ritaglio manuale visivo trascinando i quattro angoli di un rettangolo. NON e una correzione prospettica; non viene promesso riconoscimento automatico robusto dei bordi.
+Confronto CF familiari: somiglianza per posizione, piccole confusioni OCR O/0, I/1, B/8 ecc. Se >60% e almeno 10 punti sopra il secondo candidato propone il nome; 60-90% richiede conferma esplicita; >=90% precompila ma richiede verifica visiva. Le percentuali NON sono probabilita statistiche. Il CF OCR non viene memorizzato.
+Rimane Tesseract.js; importi manoscritti e CF manoscritti possono non essere riconosciuti. OCR cloud e PaddleOCR non inclusi. I dati vanno sempre controllati.
+Archivio: usa lo stesso IndexedDB SpeseDocLocal v1 e stessa chiave localStorage SpeseDocFamilyV06, per compatibilita con V0.6.1. Non cancellare dati Safari. CSV NON include immagini, scaricare documenti singolarmente. Nessun Dropbox, XLSX, PDF, backup completo o sincronizzazione.
+PUBBLICAZIONE: caricare i file index.html, app.js, sw.js, manifest.json, README.txt nella root del repository GitHub Pages. I vecchi file family.js, storage.js e parser.js possono rimanere nel repository ma non sono piu caricati. Verificare V0.7 dopo commit. Il pacchetto non e stato testato su iPhone: prima provare con documenti di test senza dati sensibili.
