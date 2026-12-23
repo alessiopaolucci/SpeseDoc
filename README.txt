@@ -1,7 +1,4 @@
-SpeseDoc V0.8.1 - aggiornamento mirato numero documento
-- Aggiunge docnum.js: riconoscimento di numeri documento anche con simboli e caratteri OCR confusi, normalizzazione limitata O/0, I/1, separatori.
-- Esclude SC.N. come candidato principale, confronta letture multiple; se discordanti segnala 'Letture discordanti: verifica'. Non ricostruisce cifre non lette e non garantisce il numero esatto.
-- Ritaglio visuale, matcher CF e archivio locale invariati rispetto a V0.8. Stesse chiavi IndexedDB e localStorage.
-- Ricevute manoscritte NON migliorate: Tesseract.js continua a ignorare spesso numeri e testo a penna. Inserimento e verifica manuale necessari.
-- Pubblicazione: sostituire index.html, app.js, matcher.js, sw.js, manifest.json, README.txt e AGGIUNGERE docnum.js. GitHub Pages commit main. Verificare V0.8.1.
-- Non cancellare dati di Safari; archivio locale non e un backup affidabile. Non usare come conservazione definitiva di documenti medici.
+SpeseDoc PWA V0.8.2
+Modifica richiesta: il numero documento non viene MAI compilato automaticamente dall'OCR. Il campo resta vuoto, sotto appare il testo OCR grezzo associato a DOCUMENTO N. o i candidati letti. L'utente trascrive manualmente il numero corretto dalla foto prima del salvataggio. Nessuna ricostruzione di cifre sbagliate.
+Tutto il resto resta come V0.8.1: ritaglio visivo, CF fuzzy, archivio locale e categorie. OCR manoscritto ancora non affidabile.
+Pubblicazione: sostituire i sette file index.html, app.js, matcher.js, docnum.js, sw.js, manifest.json, README.txt; commit main su GitHub Pages. Verificare V0.8.2. Non cancellare dati Safari.
