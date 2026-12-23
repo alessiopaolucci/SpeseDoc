@@ -1,8 +1,11 @@
-SpeseDoc PWA V0.1 - PROTOTIPO NON PRODUTTIVO
+SpeseDoc V0.2 - OCR sperimentale
 
-Contenuto: index.html, app.js, manifest.json, sw.js.
+PUBBLICAZIONE GITHUB PAGES
+1. Apri il repository alessiopaolucci/SpeseDoc.
+2. Add file > Upload files, carica i 5 file estratti: index.html, app.js, parser.js, manifest.json, sw.js.
+3. Conferma sovrascrittura dei file omonimi tramite commit su main. NON caricare lo ZIP.
+4. Settings > Pages: Deploy from a branch, main, /(root).
+5. Da iPhone apri https://alessiopaolucci.github.io/SpeseDoc/ e aggiorna la pagina; se la vecchia versione resta in cache, chiudi la PWA e riaprila o elimina l'icona e i dati del sito.
 
-Per provare da Windows: estrarre lo ZIP e nella cartella eseguire python -m http.server 8000, poi aprire http://localhost:8000.
-Per provare su iPhone: pubblicare i file su hosting HTTPS statico (es. GitHub Pages o Netlify); aprire il link in Safari e usare Condividi > Aggiungi alla schermata Home.
-OCR Tesseract.js caricato da CDN, richiede Internet al primo utilizzo. OCR locale nel browser; non carica la foto su un nostro server.
-LIMITI: niente PDF, Dropbox, XLSX, riconoscimento affidabile CF o sincronizzazione; estrazione euristica, dati demo in localStorage e CSV provvisorio. Non caricare documenti sanitari reali o CF personali per test.
+NOVITA: doppio OCR originale/contrasto, diagnostica e parser con totale complessivo, importo pagato, data e numero documento. Nessun importo viene inventato.
+LIMITI: nessun ritaglio manuale, prospettiva, PDF, Dropbox, XLSX, validazione completa CF o persistenza dei dati. La versione NON e' pronta per documenti sanitari reali. La libreria Tesseract e i modelli lingua vengono scaricati via Internet.
